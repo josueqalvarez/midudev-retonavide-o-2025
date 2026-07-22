@@ -9,9 +9,25 @@
 def reto2(numero, simbolo):
     if numero < 2:
         return ''
+    
+    pri_ult = ''
+    medio = ''
+
     for n in range(numero):
-        print(simbolo)
-        print(n)
+        pri_ult = pri_ult + simbolo
+        if n == 0 or n == numero-1:
+            medio = medio + simbolo
+        else:
+            medio = medio + " "
+
+    for n in range(numero):
+        if n == 0 or n == numero-1:
+            print(pri_ult)
+        else:
+            print(medio)
+        
+        if n != numero - 1:
+            print("\n")
 
 
-reto2(3, "#")
+reto2(12, "#")
