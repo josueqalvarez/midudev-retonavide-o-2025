@@ -26,11 +26,10 @@ function decodeSantaPin(code) {
     let res = "";
 
     for (let pos = 0; pos < code.length; pos++) {
-        console.log(pos)
-        console.log(code[pos])
         let val = code[pos];
         if (!isNaN(val)) {
-            val = Number(val);
+            val = parseInt(val);
+            console.log(val)
 
             for (let i = pos + 1; i < code.length; i++) {
                 if (code[i] === "+") {
@@ -38,14 +37,10 @@ function decodeSantaPin(code) {
                 } else if (code[i] === "-") {
                     val -= 1;
                 } else if (code[i] === "]") {
-                    if (val > 9) {
-                        res = res + String(val % 10);
-                        break;
-                    } else if (val < 0) {
-                        console.log(res)
-                        res = res + String((val + 10) % 10);
-                        break;
-                    }
+                    res = res + String(Math.abs(val) % 10);
+                    console.log(res)
+                    break
+                    
                 }
             }
         } else if (val === "<") {
